@@ -34,3 +34,9 @@ description: 'what it is about'
 pubDate: '2026-12-10'
 ---
 ```
+
+## credits
+
+built with [Astro](https://astro.build/) (MIT licensed), based on the Astro Blog
+starter template / [Bear Blog](https://github.com/HermanMartinus/bearblog/) theme
+(MIT licensed). see `LICENSE`.
