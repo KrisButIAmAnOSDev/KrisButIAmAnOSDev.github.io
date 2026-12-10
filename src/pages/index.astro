@@ -1,0 +1,119 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.breaking-box {
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 8px;
+				padding: 1em;
+				margin-bottom: 1em;
+			}
+			.breaking-box p {
+				margin: 0;
+			}
+			.breaking-box .breaking-days {
+				margin-top: 0.5em;
+				color: rgb(var(--gray));
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>hiii, i'm kawkawdev</h1>
+			<p>
+				i make random things. mostly ios and low level stuff, sometimes it even works before i give up. this blog is where i
+				put my notes, my rants and whatever else i got on my mind.
+			</p>
+			<p>
+				if you want the short version of who i am, go read my <a href="/about">about page</a>.
+				if you want whatever i've been yelling about lately, go to the <a href="/blog">blog</a>.
+			</p>
+
+			<div class="breaking-box">
+				<p>
+					<strong>currently breaking:</strong>{' '}
+					<span id="breaking-status">my phone (i customized it)</span>
+				</p>
+				<p class="breaking-days">
+					days since last breakage: <span id="days-since-breakage">0</span> (give it time
+					lol)
+				</p>
+			</div>
+
+			<h2>things i make</h2>
+			<p>
+				<strong>NyonOS</strong> is the main thing i work on, i spend way too much time on it.
+				<strong>thats all</strong> im lazy 
+			</p>
+			<h2>stuff you'll find here</h2>
+			<ul>
+				<li>notes on random projects while i'm making (and breaking) them</li>
+				<li>
+					space stuff — galaxies, stars, exoplanets, how far away things are and how we
+					even know that
+				</li>
+				<li>rants about whatever i'm thinking about at the time</li>
+			</ul>
+
+			{
+				posts.length > 0 && (
+					<>
+						<h2>latest posts</h2>
+						<ul>
+							{posts.map((post) => (
+								<li>
+									<a href={`/blog/${post.id}/`}>{post.data.title}</a> —{' '}
+									<FormattedDate date={post.data.pubDate} />
+								</li>
+							))}
+						</ul>
+						<p>
+							<a href="/blog">all posts →</a>
+						</p>
+					</>
+				)
+			}
+		</main>
+		<Footer />
+		<script>
+			const statuses = [
+				'my phone (i customized it)',
+				'nothing rn (suspicious)',
+				'NyonOS (it works, somehow)',
+				'my sleep schedule (customized that too)',
+				'the last thing i touched (fixed itself when i stopped customizing it)',
+				'my projects (they were broken when i got here)',
+			];
+			let statusIndex = 0;
+			const statusEl = document.getElementById('breaking-status');
+			setInterval(() => {
+				statusIndex = (statusIndex + 1) % statuses.length;
+				if (statusEl) statusEl.textContent = statuses[statusIndex];
+			}, 4000);
+
+			// edit this date when you break something again lol
+			const lastBroken = new Date('2026-12-10T00:00:00');
+			const days = Math.max(
+				0,
+				Math.floor((Date.now() - lastBroken.getTime()) / 86400000),
+			);
+			const daysEl = document.getElementById('days-since-breakage');
+			if (daysEl) daysEl.textContent = String(days);
+		</script>
+	</body>
+</html>

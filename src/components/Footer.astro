@@ -1,0 +1,19 @@
+---
+const today = new Date();
+---
+
+<footer>
+	&copy; {today.getFullYear()} kawkawdev. All rights reserved.
+</footer>
+<style>
+	footer {
+		padding: 2em 1em 6em 1em;
+		background: white;
+		color: rgb(var(--gray-dark));
+		text-align: center;
+	}
+	[data-theme="dark"] footer {
+		background: #121418;
+		color: rgb(var(--gray-dark));
+	}
+</style>
